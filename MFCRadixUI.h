@@ -5,6 +5,13 @@
 // MFC Radix UI Library - Radix UI Primitives for MFC/Direct2D
 // https://www.radix-ui.com/primitives
 
+namespace Radix
+{
+    // 라이브러리 초기화/해제
+    bool InitializeRadixUI();
+    void UninitializeRadixUI();
+}
+
 //=============================================================================
 // Core
 //=============================================================================
