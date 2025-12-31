@@ -73,6 +73,7 @@ namespace Radix
         void SetShortcut(const std::wstring& shortcut);
 
         void SetOnSelect(EventHandler<EventArgs> handler) { m_onSelectHandler = handler; }
+        EventHandler<EventArgs> GetOnSelectHandler() const { return m_onSelectHandler; }
 
         void SetMenuContent(CRadixMenuContent* pContent) { m_pMenuContent = pContent; }
 
@@ -114,6 +115,7 @@ namespace Radix
         {
             m_onCheckedChangeHandler = handler;
         }
+        EventHandler<ValueChangedEventArgs<bool>> GetOnCheckedChangeHandler() const { return m_onCheckedChangeHandler; }
 
         void SetMenuContent(CRadixMenuContent* pContent) { m_pMenuContent = pContent; }
 
@@ -310,6 +312,8 @@ namespace Radix
 
         afx_msg void OnKillFocus(CWnd* pNewWnd);
         afx_msg void OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags);
+        afx_msg void OnMouseMove(UINT nFlags, CPoint point);
+        afx_msg void OnLButtonUp(UINT nFlags, CPoint point);
 
         DECLARE_MESSAGE_MAP()
 
@@ -319,9 +323,11 @@ namespace Radix
         int m_sideOffset;
         std::vector<CRadixMenuItemBase*> m_items;
         int m_focusedIndex;
+        int m_hoveredIndex;
 
         CPoint CalculatePosition(CRect anchorRect, D2D1_SIZE_F contentSize);
         void FocusNextItem(int direction);
+        int HitTestItem(CPoint point);
     };
 
     // 서브메뉴 트리거

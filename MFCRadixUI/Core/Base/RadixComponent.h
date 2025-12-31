@@ -28,6 +28,7 @@ namespace Radix
 
         // IRenderable 구현
         void Render(ID2D1RenderTarget* pRenderTarget) override;
+        void RenderBackground(ID2D1RenderTarget* pRenderTarget) { OnRenderBackground(pRenderTarget); }
         void InvalidateVisual() override;
 
         // IInteractive 구현
@@ -38,6 +39,7 @@ namespace Radix
         bool HasFocus() const override { return m_bFocused; }
         void SetFocus() override;
         void KillFocus() override;
+        void SetFocused(bool focused) { m_bFocused = focused; InvalidateVisual(); }
 
         // ILayoutable 구현
         D2D1_SIZE_F GetDesiredSize() const override { return m_desiredSize; }

@@ -73,6 +73,21 @@ namespace Radix
         if (!pParent)
             return;
 
+        // 기본 테마 설정
+        if (!m_pTheme)
+        {
+            m_pTheme = &CRadixTheme::GetDefault();
+        }
+
+        // 아이템들에 테마 전파
+        for (auto* pItem : m_items)
+        {
+            if (pItem && !pItem->GetTheme())
+            {
+                pItem->SetTheme(m_pTheme);
+            }
+        }
+
         // 크기 측정
         Measure(D2D1::SizeF(300.0f, 400.0f));
         D2D1_SIZE_F contentSize = GetDesiredSize();
@@ -120,6 +135,9 @@ namespace Radix
                 static_cast<int>(contentSize.height),
                 SWP_SHOWWINDOW);
         }
+
+        // 아이템 배치
+        Arrange(D2D1::RectF(0, 0, contentSize.width, contentSize.height));
 
         SetFocus();
         m_focusedIndex = -1;

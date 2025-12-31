@@ -802,6 +802,8 @@ namespace Radix
     BEGIN_MESSAGE_MAP(CRadixMenuContent, CRadixComponent)
         ON_WM_KILLFOCUS()
         ON_WM_KEYDOWN()
+        ON_WM_MOUSEMOVE()
+        ON_WM_LBUTTONUP()
     END_MESSAGE_MAP()
 
     CRadixMenuContent::CRadixMenuContent()
@@ -809,6 +811,7 @@ namespace Radix
         , m_align(MenuAlign::Start)
         , m_sideOffset(4)
         , m_focusedIndex(-1)
+        , m_hoveredIndex(-1)
     {
         m_bFocusable = true;
         m_padding = Thickness(Tokens::Space::XS);
@@ -830,6 +833,12 @@ namespace Radix
         {
             m_items.push_back(pItem);
 
+            // 아이템에 테마 설정
+            if (m_pTheme)
+            {
+                pItem->SetTheme(m_pTheme);
+            }
+
             // MenuItem 계열은 메뉴 컨텐츠 참조 설정
             if (auto* pMenuItem = dynamic_cast<CRadixMenuItem*>(pItem))
             {
@@ -846,6 +855,21 @@ namespace Radix
     {
         if (!pParent)
             return;
+
+        // 기본 테마 설정
+        if (!m_pTheme)
+        {
+            m_pTheme = &CRadixTheme::GetDefault();
+        }
+
+        // 아이템들에 테마 전파
+        for (auto* pItem : m_items)
+        {
+            if (pItem && !pItem->GetTheme())
+            {
+                pItem->SetTheme(m_pTheme);
+            }
+        }
 
         // 크기 측정
         Measure(D2D1::SizeF(300.0f, 400.0f));
@@ -874,6 +898,9 @@ namespace Radix
                 static_cast<int>(contentSize.height),
                 SWP_SHOWWINDOW);
         }
+
+        // 아이템 배치
+        Arrange(D2D1::RectF(0, 0, contentSize.width, contentSize.height));
 
         SetFocus();
         m_focusedIndex = -1;
@@ -1006,6 +1033,22 @@ namespace Radix
     void CRadixMenuContent::OnRender(ID2D1RenderTarget* pRenderTarget)
     {
         // 아이템들 렌더링
+        int index = 0;
+        for (auto* pItem : m_items)
+        {
+            if (pItem)
+            {
+                // 포커스 상태 설정
+                pItem->SetFocused(index == m_focusedIndex);
+
+                // 아이템 배경 렌더링
+                pItem->RenderBackground(pRenderTarget);
+
+                // 아이템 렌더링
+                pItem->Render(pRenderTarget);
+            }
+            index++;
+        }
     }
 
     D2D1_SIZE_F CRadixMenuContent::MeasureOverride(D2D1_SIZE_F availableSize)
@@ -1076,6 +1119,72 @@ namespace Radix
             CRadixComponent::OnKeyDown(nChar, nRepCnt, nFlags);
             break;
         }
+    }
+
+    void CRadixMenuContent::OnMouseMove(UINT nFlags, CPoint point)
+    {
+        CRadixComponent::OnMouseMove(nFlags, point);
+
+        int newHoveredIndex = HitTestItem(point);
+        if (newHoveredIndex != m_hoveredIndex)
+        {
+            m_hoveredIndex = newHoveredIndex;
+            m_focusedIndex = newHoveredIndex;
+            InvalidateVisual();
+        }
+    }
+
+    void CRadixMenuContent::OnLButtonUp(UINT nFlags, CPoint point)
+    {
+        CRadixComponent::OnLButtonUp(nFlags, point);
+
+        int index = HitTestItem(point);
+        if (index >= 0 && index < static_cast<int>(m_items.size()))
+        {
+            auto* pItem = m_items[index];
+            if (pItem->IsEnabled() && pItem->IsFocusable())
+            {
+                // 아이템 타입에 따라 동작
+                if (auto* pMenuItem = dynamic_cast<CRadixMenuItem*>(pItem))
+                {
+                    if (pMenuItem->GetOnSelectHandler())
+                    {
+                        EventArgs args;
+                        pMenuItem->GetOnSelectHandler()(args);
+                    }
+                    CloseMenu();
+                }
+                else if (auto* pCheckItem = dynamic_cast<CRadixMenuCheckboxItem*>(pItem))
+                {
+                    bool oldValue = pCheckItem->IsChecked();
+                    pCheckItem->SetChecked(!oldValue);
+                    if (pCheckItem->GetOnCheckedChangeHandler())
+                    {
+                        ValueChangedEventArgs<bool> args;
+                        args.OldValue = oldValue;
+                        args.NewValue = !oldValue;
+                        pCheckItem->GetOnCheckedChangeHandler()(args);
+                    }
+                    InvalidateVisual();
+                }
+            }
+        }
+    }
+
+    int CRadixMenuContent::HitTestItem(CPoint point)
+    {
+        D2D1_POINT_2F pt = D2D1::Point2F(static_cast<float>(point.x), static_cast<float>(point.y));
+
+        for (int i = 0; i < static_cast<int>(m_items.size()); ++i)
+        {
+            D2D1_RECT_F bounds = m_items[i]->GetBounds();
+            if (pt.x >= bounds.left && pt.x <= bounds.right &&
+                pt.y >= bounds.top && pt.y <= bounds.bottom)
+            {
+                return i;
+            }
+        }
+        return -1;
     }
 
     // CRadixMenuSubTrigger

@@ -129,9 +129,17 @@ private:
     CRadixContextMenu m_contextMenu;
     CRadixContextMenuTrigger m_contextMenuTrigger;
     CRadixContextMenuContent m_contextMenuContent;
+    CRadixMenuLabel m_menuLabelEdit;
+    CRadixMenuItem m_menuItemCut;
     CRadixMenuItem m_menuItemCopy;
     CRadixMenuItem m_menuItemPaste;
-    CRadixMenuSeparator m_menuSeparator;
+    CRadixMenuItem m_menuItemDelete;
+    CRadixMenuSeparator m_menuSeparator1;
+    CRadixMenuLabel m_menuLabelView;
+    CRadixMenuCheckboxItem m_menuItemShowGrid;
+    CRadixMenuCheckboxItem m_menuItemShowRulers;
+    CRadixMenuSeparator m_menuSeparator2;
+    CRadixMenuItem m_menuItemRefresh;
     CRadixMenuItem m_menuItemSettings;
 
     void CreateComponents();
@@ -612,20 +620,60 @@ void CDemoMainFrame::CreateComponents()
     m_statusLabel.SetTextColor(m_theme.GetTextSecondaryColor());
 
     // ==================== Context Menu ====================
-    // Note: Context menu uses a complex trigger/content pattern
-    // For now, just initialize the menu components without full setup
+    // Edit section
+    m_menuLabelEdit.SetText(L"Edit");
+
+    m_menuItemCut.SetText(L"Cut");
+    m_menuItemCut.SetShortcut(L"Ctrl+X");
+    m_menuItemCut.SetOnSelect([this](EventArgs& args) { UpdateStatus(L"Cut clicked"); });
+
     m_menuItemCopy.SetText(L"Copy");
+    m_menuItemCopy.SetShortcut(L"Ctrl+C");
     m_menuItemCopy.SetOnSelect([this](EventArgs& args) { UpdateStatus(L"Copy clicked"); });
 
     m_menuItemPaste.SetText(L"Paste");
+    m_menuItemPaste.SetShortcut(L"Ctrl+V");
     m_menuItemPaste.SetOnSelect([this](EventArgs& args) { UpdateStatus(L"Paste clicked"); });
+
+    m_menuItemDelete.SetText(L"Delete");
+    m_menuItemDelete.SetShortcut(L"Del");
+    m_menuItemDelete.SetOnSelect([this](EventArgs& args) { UpdateStatus(L"Delete clicked"); });
+
+    // View section
+    m_menuLabelView.SetText(L"View");
+
+    m_menuItemShowGrid.SetText(L"Show Grid");
+    m_menuItemShowGrid.SetChecked(true);
+    m_menuItemShowGrid.SetOnCheckedChange([this](ValueChangedEventArgs<bool>& args) {
+        UpdateStatus(std::wstring(L"Show Grid: ") + (args.NewValue ? L"ON" : L"OFF"));
+    });
+
+    m_menuItemShowRulers.SetText(L"Show Rulers");
+    m_menuItemShowRulers.SetChecked(false);
+    m_menuItemShowRulers.SetOnCheckedChange([this](ValueChangedEventArgs<bool>& args) {
+        UpdateStatus(std::wstring(L"Show Rulers: ") + (args.NewValue ? L"ON" : L"OFF"));
+    });
+
+    // Actions
+    m_menuItemRefresh.SetText(L"Refresh");
+    m_menuItemRefresh.SetShortcut(L"F5");
+    m_menuItemRefresh.SetOnSelect([this](EventArgs& args) { UpdateStatus(L"Refresh clicked"); });
 
     m_menuItemSettings.SetText(L"Settings...");
     m_menuItemSettings.SetOnSelect([this](EventArgs& args) { UpdateStatus(L"Settings clicked"); });
 
+    // Add items to menu
+    m_contextMenuContent.AddItem(&m_menuLabelEdit);
+    m_contextMenuContent.AddItem(&m_menuItemCut);
     m_contextMenuContent.AddItem(&m_menuItemCopy);
     m_contextMenuContent.AddItem(&m_menuItemPaste);
-    m_contextMenuContent.AddItem(&m_menuSeparator);
+    m_contextMenuContent.AddItem(&m_menuItemDelete);
+    m_contextMenuContent.AddItem(&m_menuSeparator1);
+    m_contextMenuContent.AddItem(&m_menuLabelView);
+    m_contextMenuContent.AddItem(&m_menuItemShowGrid);
+    m_contextMenuContent.AddItem(&m_menuItemShowRulers);
+    m_contextMenuContent.AddItem(&m_menuSeparator2);
+    m_contextMenuContent.AddItem(&m_menuItemRefresh);
     m_contextMenuContent.AddItem(&m_menuItemSettings);
 
     m_contextMenu.SetContent(&m_contextMenuContent);
