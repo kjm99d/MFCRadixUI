@@ -56,6 +56,16 @@ namespace Radix
         std::wstring GetAccessibleDescription() const override { return m_accessibleDescription; }
         void SetAccessibleDescription(const std::wstring& description) override { m_accessibleDescription = description; }
         std::wstring GetAccessibleRole() const override { return m_accessibleRole; }
+        void SetAccessibleRole(const std::wstring& role) { m_accessibleRole = role; }
+
+        // 가시성
+        bool IsVisible() const { return m_bVisible; }
+        void SetVisible(bool visible);
+
+        // 자식 컴포넌트 관리
+        void AddChild(CRadixComponent* pChild);
+        void RemoveChild(CRadixComponent* pChild);
+        const std::vector<CRadixComponent*>& GetChildren() const { return m_children; }
 
         // 상태 접근
         ComponentState GetState() const { return m_state; }
@@ -118,6 +128,10 @@ namespace Radix
         bool m_bHovered;
         bool m_bPressed;
         bool m_bFocusable;
+        bool m_bVisible;
+
+        // 자식 컴포넌트
+        std::vector<CRadixComponent*> m_children;
 
         // 레이아웃
         D2D1_SIZE_F m_desiredSize;

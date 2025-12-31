@@ -1069,8 +1069,6 @@ namespace Radix
             if (m_focusedIndex >= 0 && m_focusedIndex < static_cast<int>(m_items.size()))
             {
                 // 클릭 시뮬레이션
-                CPoint pt;
-                m_items[m_focusedIndex]->GetWindowRect(&pt);
                 m_items[m_focusedIndex]->SendMessage(WM_LBUTTONUP, 0, MAKELPARAM(0, 0));
             }
             break;

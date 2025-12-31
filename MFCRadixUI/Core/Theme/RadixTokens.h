@@ -38,6 +38,7 @@ namespace Radix
         {
             constexpr DWRITE_FONT_WEIGHT Thin = DWRITE_FONT_WEIGHT_THIN;
             constexpr DWRITE_FONT_WEIGHT Light = DWRITE_FONT_WEIGHT_LIGHT;
+            constexpr DWRITE_FONT_WEIGHT Normal = DWRITE_FONT_WEIGHT_NORMAL;
             constexpr DWRITE_FONT_WEIGHT Regular = DWRITE_FONT_WEIGHT_REGULAR;
             constexpr DWRITE_FONT_WEIGHT Medium = DWRITE_FONT_WEIGHT_MEDIUM;
             constexpr DWRITE_FONT_WEIGHT SemiBold = DWRITE_FONT_WEIGHT_SEMI_BOLD;

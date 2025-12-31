@@ -149,8 +149,7 @@ namespace Radix
             }
             else
             {
-                m_pContent->Create(L"RadixComponent", L"", WS_CHILD | WS_VISIBLE,
-                    CRect(0, 0, m_size.cx, m_size.cy), pHost, 0);
+                m_pContent->Create(pHost, CRect(0, 0, m_size.cx, m_size.cy), 0);
             }
         }
 

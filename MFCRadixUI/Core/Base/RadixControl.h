@@ -38,8 +38,8 @@ namespace Radix
         virtual bool HitTest(CPoint point);
 
         // 키보드 이벤트 처리
-        virtual void OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags) override;
-        virtual void OnKeyUp(UINT nChar, UINT nRepCnt, UINT nFlags) override;
+        afx_msg void OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags);
+        afx_msg void OnKeyUp(UINT nChar, UINT nRepCnt, UINT nFlags);
 
         // 마우스 이벤트 처리
         afx_msg void OnLButtonUp(UINT nFlags, CPoint point);

@@ -29,6 +29,7 @@ namespace Radix
         , m_bHovered(false)
         , m_bPressed(false)
         , m_bFocusable(true)
+        , m_bVisible(true)
         , m_desiredSize{ 0, 0 }
         , m_pTheme(&CRadixTheme::GetDefault())
         , m_bMouseTracking(false)
@@ -220,6 +221,36 @@ namespace Radix
         m_observers.erase(
             std::remove(m_observers.begin(), m_observers.end(), pObserver),
             m_observers.end());
+    }
+
+    // 가시성
+    void CRadixComponent::SetVisible(bool visible)
+    {
+        if (m_bVisible != visible)
+        {
+            m_bVisible = visible;
+            if (m_hWnd)
+            {
+                ShowWindow(visible ? SW_SHOW : SW_HIDE);
+            }
+            InvalidateVisual();
+        }
+    }
+
+    // 자식 컴포넌트 관리
+    void CRadixComponent::AddChild(CRadixComponent* pChild)
+    {
+        if (pChild)
+        {
+            m_children.push_back(pChild);
+        }
+    }
+
+    void CRadixComponent::RemoveChild(CRadixComponent* pChild)
+    {
+        m_children.erase(
+            std::remove(m_children.begin(), m_children.end(), pChild),
+            m_children.end());
     }
 
     // 레이아웃

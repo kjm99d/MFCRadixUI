@@ -137,6 +137,21 @@ namespace Radix
         {
             return Color(R, G, B, alpha);
         }
+
+        Color Darken(float amount) const
+        {
+            float factor = 1.0f - amount;
+            return Color(R * factor, G * factor, B * factor, A);
+        }
+
+        Color Lighten(float amount) const
+        {
+            return Color(
+                R + (1.0f - R) * amount,
+                G + (1.0f - G) * amount,
+                B + (1.0f - B) * amount,
+                A);
+        }
     };
 
     // 이벤트 인자 기본 클래스

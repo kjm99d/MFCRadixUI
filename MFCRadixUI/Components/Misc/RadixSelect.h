@@ -272,7 +272,7 @@ namespace Radix
         }
 
         // 내부 사용
-        void SelectItem(const std::wstring& value);
+        void SelectValue(const std::wstring& value);
 
     protected:
         void OnRender(ID2D1RenderTarget* pRenderTarget) override;

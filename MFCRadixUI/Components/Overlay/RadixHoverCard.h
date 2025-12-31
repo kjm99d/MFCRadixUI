@@ -23,10 +23,15 @@ namespace Radix
         End
     };
 
+    // Forward declaration
+    class CRadixHoverCardContent;
+
     // HoverCard Trigger - 호버 카드를 표시할 대상
     class CRadixHoverCardTrigger : public CRadixComponent
     {
         DECLARE_DYNAMIC(CRadixHoverCardTrigger)
+
+        friend class CRadixHoverCardContent;  // CRadixHoverCardContent가 StopCloseTimer 접근 허용
 
     public:
         CRadixHoverCardTrigger();

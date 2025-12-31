@@ -89,7 +89,7 @@ namespace Radix
             return;
 
         D2D1_RECT_F bounds = GetBounds();
-        Color textColor = m_bEnabled ? m_pTheme->GetTextColor() : m_pTheme->GetSecondaryTextColor();
+        Color textColor = m_bEnabled ? m_pTheme->GetTextColor() : m_pTheme->GetTextSecondaryColor();
         ID2D1SolidColorBrush* pBrush = GetCachedBrush(textColor);
 
         if (pBrush)
@@ -550,7 +550,7 @@ namespace Radix
         D2D1_RECT_F bounds = GetBounds();
         Color textColor = m_bOn ?
             m_pTheme->GetPrimaryColor() :
-            (m_bEnabled ? m_pTheme->GetTextColor() : m_pTheme->GetSecondaryTextColor());
+            (m_bEnabled ? m_pTheme->GetTextColor() : m_pTheme->GetTextSecondaryColor());
 
         ID2D1SolidColorBrush* pBrush = GetCachedBrush(textColor);
         if (pBrush)

@@ -100,7 +100,7 @@ namespace Radix
 
         std::wstring displayText = m_displayText.empty() ? m_placeholder : m_displayText;
         Color textColor = m_displayText.empty() ?
-            m_pTheme->GetSecondaryTextColor() : m_pTheme->GetTextColor();
+            m_pTheme->GetTextSecondaryColor() : m_pTheme->GetTextColor();
 
         ID2D1SolidColorBrush* pBrush = GetCachedBrush(textColor);
         if (pBrush)
@@ -124,7 +124,7 @@ namespace Radix
 
     void CRadixSelectTrigger::DrawChevron(ID2D1RenderTarget* pRenderTarget, const D2D1_RECT_F& rect)
     {
-        Color iconColor = m_pTheme->GetSecondaryTextColor();
+        Color iconColor = m_pTheme->GetTextSecondaryColor();
         ID2D1SolidColorBrush* pBrush = GetCachedBrush(iconColor);
         if (!pBrush)
             return;
@@ -419,7 +419,7 @@ namespace Radix
                 itemRect.bottom);
 
             Color textColor = item.disabled ?
-                m_pTheme->GetSecondaryTextColor() : m_pTheme->GetTextColor();
+                m_pTheme->GetTextSecondaryColor() : m_pTheme->GetTextColor();
             ID2D1SolidColorBrush* pTextBrush = GetCachedBrush(textColor);
             if (pTextBrush)
             {
@@ -502,7 +502,7 @@ namespace Radix
             const auto& items = m_pSelect->GetItems();
             if (!items[index].disabled)
             {
-                m_pSelect->SelectItem(items[index].value);
+                m_pSelect->SelectValue(items[index].value);
             }
         }
     }
@@ -552,7 +552,7 @@ namespace Radix
             {
                 if (!items[m_highlightedIndex].disabled)
                 {
-                    m_pSelect->SelectItem(items[m_highlightedIndex].value);
+                    m_pSelect->SelectValue(items[m_highlightedIndex].value);
                 }
             }
             break;
@@ -690,7 +690,7 @@ namespace Radix
             bounds.right - m_padding.Right,
             bounds.bottom - m_padding.Bottom);
 
-        Color textColor = m_bEnabled ? m_pTheme->GetTextColor() : m_pTheme->GetSecondaryTextColor();
+        Color textColor = m_bEnabled ? m_pTheme->GetTextColor() : m_pTheme->GetTextSecondaryColor();
         ID2D1SolidColorBrush* pBrush = GetCachedBrush(textColor);
         if (pBrush)
         {
@@ -772,7 +772,7 @@ namespace Radix
             bounds.right - m_padding.Right,
             bounds.top + 20.0f);
 
-        Color labelColor = m_pTheme->GetSecondaryTextColor();
+        Color labelColor = m_pTheme->GetTextSecondaryColor();
         ID2D1SolidColorBrush* pBrush = GetCachedBrush(labelColor);
         if (pBrush)
         {
@@ -988,7 +988,7 @@ namespace Radix
         }
     }
 
-    void CRadixSelect::SelectItem(const std::wstring& value)
+    void CRadixSelect::SelectValue(const std::wstring& value)
     {
         SetValue(value);
         Close();
