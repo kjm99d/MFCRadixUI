@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="소스 파일">
@@ -13,8 +13,81 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="헤더 파일\Core">
+      <UniqueIdentifier>{a1b2c3d4-1111-2222-3333-444455556666}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="헤더 파일\Core\Base">
+      <UniqueIdentifier>{a1b2c3d4-1111-2222-3333-444455556667}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="헤더 파일\Core\D2D">
+      <UniqueIdentifier>{a1b2c3d4-1111-2222-3333-444455556668}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="헤더 파일\Core\Theme">
+      <UniqueIdentifier>{a1b2c3d4-1111-2222-3333-444455556669}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="헤더 파일\Components">
+      <UniqueIdentifier>{a1b2c3d4-2222-3333-4444-555566667777}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="헤더 파일\Components\Basic">
+      <UniqueIdentifier>{a1b2c3d4-2222-3333-4444-555566667778}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="헤더 파일\Components\Form">
+      <UniqueIdentifier>{a1b2c3d4-2222-3333-4444-555566667779}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="헤더 파일\Components\Container">
+      <UniqueIdentifier>{a1b2c3d4-2222-3333-4444-55556666777a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="헤더 파일\Components\Overlay">
+      <UniqueIdentifier>{a1b2c3d4-2222-3333-4444-55556666777b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="헤더 파일\Components\Menu">
+      <UniqueIdentifier>{a1b2c3d4-2222-3333-4444-55556666777c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="헤더 파일\Components\Misc">
+      <UniqueIdentifier>{a1b2c3d4-2222-3333-4444-55556666777d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="헤더 파일\Components\Utility">
+      <UniqueIdentifier>{a1b2c3d4-2222-3333-4444-55556666777e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="소스 파일\Core">
+      <UniqueIdentifier>{b1b2c3d4-1111-2222-3333-444455556666}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="소스 파일\Core\Base">
+      <UniqueIdentifier>{b1b2c3d4-1111-2222-3333-444455556667}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="소스 파일\Core\D2D">
+      <UniqueIdentifier>{b1b2c3d4-1111-2222-3333-444455556668}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="소스 파일\Core\Theme">
+      <UniqueIdentifier>{b1b2c3d4-1111-2222-3333-444455556669}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="소스 파일\Components">
+      <UniqueIdentifier>{b1b2c3d4-2222-3333-4444-555566667777}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="소스 파일\Components\Basic">
+      <UniqueIdentifier>{b1b2c3d4-2222-3333-4444-555566667778}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="소스 파일\Components\Form">
+      <UniqueIdentifier>{b1b2c3d4-2222-3333-4444-555566667779}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="소스 파일\Components\Container">
+      <UniqueIdentifier>{b1b2c3d4-2222-3333-4444-55556666777a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="소스 파일\Components\Overlay">
+      <UniqueIdentifier>{b1b2c3d4-2222-3333-4444-55556666777b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="소스 파일\Components\Menu">
+      <UniqueIdentifier>{b1b2c3d4-2222-3333-4444-55556666777c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="소스 파일\Components\Misc">
+      <UniqueIdentifier>{b1b2c3d4-2222-3333-4444-55556666777d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="소스 파일\Components\Utility">
+      <UniqueIdentifier>{b1b2c3d4-2222-3333-4444-55556666777e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
+    <!-- Root Headers -->
     <ClInclude Include="framework.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
@@ -30,13 +103,282 @@
     <ClInclude Include="pch.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+    <!-- Core Headers -->
+    <ClInclude Include="Core\RadixTypes.h">
+      <Filter>헤더 파일\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\D2D\RadixD2DFactory.h">
+      <Filter>헤더 파일\Core\D2D</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Base\IRadixComponent.h">
+      <Filter>헤더 파일\Core\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Base\RadixComponent.h">
+      <Filter>헤더 파일\Core\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Base\RadixControl.h">
+      <Filter>헤더 파일\Core\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Theme\RadixColors.h">
+      <Filter>헤더 파일\Core\Theme</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Theme\RadixTokens.h">
+      <Filter>헤더 파일\Core\Theme</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Theme\RadixTheme.h">
+      <Filter>헤더 파일\Core\Theme</Filter>
+    </ClInclude>
+    <!-- Components/Basic Headers -->
+    <ClInclude Include="Components\Basic\RadixLabel.h">
+      <Filter>헤더 파일\Components\Basic</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Basic\RadixSeparator.h">
+      <Filter>헤더 파일\Components\Basic</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Basic\RadixToggle.h">
+      <Filter>헤더 파일\Components\Basic</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Basic\RadixCheckbox.h">
+      <Filter>헤더 파일\Components\Basic</Filter>
+    </ClInclude>
+    <!-- Components/Form Headers -->
+    <ClInclude Include="Components\Form\RadixSwitch.h">
+      <Filter>헤더 파일\Components\Form</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Form\RadixSlider.h">
+      <Filter>헤더 파일\Components\Form</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Form\RadixProgress.h">
+      <Filter>헤더 파일\Components\Form</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Form\RadixRadioGroup.h">
+      <Filter>헤더 파일\Components\Form</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Form\RadixForm.h">
+      <Filter>헤더 파일\Components\Form</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Form\RadixOTPField.h">
+      <Filter>헤더 파일\Components\Form</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Form\RadixPasswordField.h">
+      <Filter>헤더 파일\Components\Form</Filter>
+    </ClInclude>
+    <!-- Components/Container Headers -->
+    <ClInclude Include="Components\Container\RadixCollapsible.h">
+      <Filter>헤더 파일\Components\Container</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Container\RadixTabs.h">
+      <Filter>헤더 파일\Components\Container</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Container\RadixAccordion.h">
+      <Filter>헤더 파일\Components\Container</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Container\RadixToggleGroup.h">
+      <Filter>헤더 파일\Components\Container</Filter>
+    </ClInclude>
+    <!-- Components/Overlay Headers -->
+    <ClInclude Include="Components\Overlay\RadixTooltip.h">
+      <Filter>헤더 파일\Components\Overlay</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Overlay\RadixDialog.h">
+      <Filter>헤더 파일\Components\Overlay</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Overlay\RadixPopover.h">
+      <Filter>헤더 파일\Components\Overlay</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Overlay\RadixToast.h">
+      <Filter>헤더 파일\Components\Overlay</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Overlay\RadixAlertDialog.h">
+      <Filter>헤더 파일\Components\Overlay</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Overlay\RadixHoverCard.h">
+      <Filter>헤더 파일\Components\Overlay</Filter>
+    </ClInclude>
+    <!-- Components/Menu Headers -->
+    <ClInclude Include="Components\Menu\RadixMenuBase.h">
+      <Filter>헤더 파일\Components\Menu</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Menu\RadixDropdownMenu.h">
+      <Filter>헤더 파일\Components\Menu</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Menu\RadixContextMenu.h">
+      <Filter>헤더 파일\Components\Menu</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Menu\RadixMenubar.h">
+      <Filter>헤더 파일\Components\Menu</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Menu\RadixNavigationMenu.h">
+      <Filter>헤더 파일\Components\Menu</Filter>
+    </ClInclude>
+    <!-- Components/Misc Headers -->
+    <ClInclude Include="Components\Misc\RadixAvatar.h">
+      <Filter>헤더 파일\Components\Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Misc\RadixAspectRatio.h">
+      <Filter>헤더 파일\Components\Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Misc\RadixScrollArea.h">
+      <Filter>헤더 파일\Components\Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Misc\RadixSelect.h">
+      <Filter>헤더 파일\Components\Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Misc\RadixToolbar.h">
+      <Filter>헤더 파일\Components\Misc</Filter>
+    </ClInclude>
+    <!-- Components/Utility Headers -->
+    <ClInclude Include="Components\Utility\RadixPortal.h">
+      <Filter>헤더 파일\Components\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Utility\RadixSlot.h">
+      <Filter>헤더 파일\Components\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Utility\RadixVisuallyHidden.h">
+      <Filter>헤더 파일\Components\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Utility\RadixAccessibleIcon.h">
+      <Filter>헤더 파일\Components\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Components\Utility\RadixDirectionProvider.h">
+      <Filter>헤더 파일\Components\Utility</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
+    <!-- Root Sources -->
     <ClCompile Include="MFCRadixUI.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="pch.cpp">
       <Filter>소스 파일</Filter>
+    </ClCompile>
+    <!-- Core Sources -->
+    <ClCompile Include="Core\D2D\RadixD2DFactory.cpp">
+      <Filter>소스 파일\Core\D2D</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Base\RadixComponent.cpp">
+      <Filter>소스 파일\Core\Base</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Base\RadixControl.cpp">
+      <Filter>소스 파일\Core\Base</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Theme\RadixTheme.cpp">
+      <Filter>소스 파일\Core\Theme</Filter>
+    </ClCompile>
+    <!-- Components/Basic Sources -->
+    <ClCompile Include="Components\Basic\RadixLabel.cpp">
+      <Filter>소스 파일\Components\Basic</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Basic\RadixSeparator.cpp">
+      <Filter>소스 파일\Components\Basic</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Basic\RadixToggle.cpp">
+      <Filter>소스 파일\Components\Basic</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Basic\RadixCheckbox.cpp">
+      <Filter>소스 파일\Components\Basic</Filter>
+    </ClCompile>
+    <!-- Components/Form Sources -->
+    <ClCompile Include="Components\Form\RadixSwitch.cpp">
+      <Filter>소스 파일\Components\Form</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Form\RadixSlider.cpp">
+      <Filter>소스 파일\Components\Form</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Form\RadixProgress.cpp">
+      <Filter>소스 파일\Components\Form</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Form\RadixRadioGroup.cpp">
+      <Filter>소스 파일\Components\Form</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Form\RadixForm.cpp">
+      <Filter>소스 파일\Components\Form</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Form\RadixOTPField.cpp">
+      <Filter>소스 파일\Components\Form</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Form\RadixPasswordField.cpp">
+      <Filter>소스 파일\Components\Form</Filter>
+    </ClCompile>
+    <!-- Components/Container Sources -->
+    <ClCompile Include="Components\Container\RadixCollapsible.cpp">
+      <Filter>소스 파일\Components\Container</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Container\RadixTabs.cpp">
+      <Filter>소스 파일\Components\Container</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Container\RadixAccordion.cpp">
+      <Filter>소스 파일\Components\Container</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Container\RadixToggleGroup.cpp">
+      <Filter>소스 파일\Components\Container</Filter>
+    </ClCompile>
+    <!-- Components/Overlay Sources -->
+    <ClCompile Include="Components\Overlay\RadixTooltip.cpp">
+      <Filter>소스 파일\Components\Overlay</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Overlay\RadixDialog.cpp">
+      <Filter>소스 파일\Components\Overlay</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Overlay\RadixPopover.cpp">
+      <Filter>소스 파일\Components\Overlay</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Overlay\RadixToast.cpp">
+      <Filter>소스 파일\Components\Overlay</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Overlay\RadixAlertDialog.cpp">
+      <Filter>소스 파일\Components\Overlay</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Overlay\RadixHoverCard.cpp">
+      <Filter>소스 파일\Components\Overlay</Filter>
+    </ClCompile>
+    <!-- Components/Menu Sources -->
+    <ClCompile Include="Components\Menu\RadixMenuBase.cpp">
+      <Filter>소스 파일\Components\Menu</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Menu\RadixDropdownMenu.cpp">
+      <Filter>소스 파일\Components\Menu</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Menu\RadixContextMenu.cpp">
+      <Filter>소스 파일\Components\Menu</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Menu\RadixMenubar.cpp">
+      <Filter>소스 파일\Components\Menu</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Menu\RadixNavigationMenu.cpp">
+      <Filter>소스 파일\Components\Menu</Filter>
+    </ClCompile>
+    <!-- Components/Misc Sources -->
+    <ClCompile Include="Components\Misc\RadixAvatar.cpp">
+      <Filter>소스 파일\Components\Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Misc\RadixAspectRatio.cpp">
+      <Filter>소스 파일\Components\Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Misc\RadixScrollArea.cpp">
+      <Filter>소스 파일\Components\Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Misc\RadixSelect.cpp">
+      <Filter>소스 파일\Components\Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Misc\RadixToolbar.cpp">
+      <Filter>소스 파일\Components\Misc</Filter>
+    </ClCompile>
+    <!-- Components/Utility Sources -->
+    <ClCompile Include="Components\Utility\RadixPortal.cpp">
+      <Filter>소스 파일\Components\Utility</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Utility\RadixSlot.cpp">
+      <Filter>소스 파일\Components\Utility</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Utility\RadixVisuallyHidden.cpp">
+      <Filter>소스 파일\Components\Utility</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Utility\RadixAccessibleIcon.cpp">
+      <Filter>소스 파일\Components\Utility</Filter>
+    </ClCompile>
+    <ClCompile Include="Components\Utility\RadixDirectionProvider.cpp">
+      <Filter>소스 파일\Components\Utility</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
