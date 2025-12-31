@@ -1032,21 +1032,159 @@ namespace Radix
 
     void CRadixMenuContent::OnRender(ID2D1RenderTarget* pRenderTarget)
     {
-        // 아이템들 렌더링
+        // 아이템들 렌더링 - MenuContent의 브러시 캐시 사용
         int index = 0;
         for (auto* pItem : m_items)
         {
-            if (pItem)
+            if (!pItem) { index++; continue; }
+
+            D2D1_RECT_F bounds = pItem->GetBounds();
+            bool isFocused = (index == m_focusedIndex);
+
+            // 아이템 타입에 따라 렌더링
+            if (auto* pMenuItem = dynamic_cast<CRadixMenuItem*>(pItem))
             {
-                // 포커스 상태 설정
-                pItem->SetFocused(index == m_focusedIndex);
+                // 호버/포커스 배경
+                if (isFocused && pMenuItem->IsEnabled())
+                {
+                    Color bgColor = m_pTheme->GetPrimaryColor().WithAlpha(0.1f);
+                    ID2D1SolidColorBrush* pBgBrush = GetCachedBrush(bgColor);
+                    if (pBgBrush)
+                    {
+                        pRenderTarget->FillRectangle(bounds, pBgBrush);
+                    }
+                }
 
-                // 아이템 배경 렌더링
-                pItem->RenderBackground(pRenderTarget);
+                // 텍스트
+                std::wstring text = pMenuItem->GetText();
+                if (!text.empty())
+                {
+                    Color textColor = pMenuItem->IsEnabled() ?
+                        m_pTheme->GetTextColor() :
+                        m_pTheme->GetTextColor().WithAlpha(Tokens::Opacity::Disabled);
 
-                // 아이템 렌더링
-                pItem->Render(pRenderTarget);
+                    ID2D1SolidColorBrush* pTextBrush = GetCachedBrush(textColor);
+                    if (pTextBrush && m_pTextFormat)
+                    {
+                        D2D1_RECT_F textRect = D2D1::RectF(
+                            bounds.left + 32,
+                            bounds.top,
+                            bounds.right - 8,
+                            bounds.bottom);
+
+                        m_pTextFormat->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+                        m_pTextFormat->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+                        pRenderTarget->DrawText(text.c_str(), static_cast<UINT32>(text.length()),
+                            m_pTextFormat.Get(), textRect, pTextBrush);
+
+                        // 단축키
+                        std::wstring shortcut = pMenuItem->GetShortcut();
+                        if (!shortcut.empty())
+                        {
+                            Color shortcutColor = m_pTheme->GetTextSecondaryColor();
+                            ID2D1SolidColorBrush* pShortcutBrush = GetCachedBrush(shortcutColor);
+                            if (pShortcutBrush)
+                            {
+                                m_pTextFormat->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_TRAILING);
+                                pRenderTarget->DrawText(shortcut.c_str(), static_cast<UINT32>(shortcut.length()),
+                                    m_pTextFormat.Get(), textRect, pShortcutBrush);
+                            }
+                        }
+                    }
+                }
             }
+            else if (auto* pCheckItem = dynamic_cast<CRadixMenuCheckboxItem*>(pItem))
+            {
+                // 호버/포커스 배경
+                if (isFocused && pCheckItem->IsEnabled())
+                {
+                    Color bgColor = m_pTheme->GetPrimaryColor().WithAlpha(0.1f);
+                    ID2D1SolidColorBrush* pBgBrush = GetCachedBrush(bgColor);
+                    if (pBgBrush)
+                    {
+                        pRenderTarget->FillRectangle(bounds, pBgBrush);
+                    }
+                }
+
+                // 체크마크
+                if (pCheckItem->IsChecked())
+                {
+                    Color checkColor = m_pTheme->GetTextColor();
+                    ID2D1SolidColorBrush* pCheckBrush = GetCachedBrush(checkColor);
+                    if (pCheckBrush && m_pTextFormat)
+                    {
+                        D2D1_RECT_F checkRect = D2D1::RectF(
+                            bounds.left + 8,
+                            bounds.top,
+                            bounds.left + 28,
+                            bounds.bottom);
+                        m_pTextFormat->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+                        m_pTextFormat->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+                        pRenderTarget->DrawText(L"\x2713", 1, m_pTextFormat.Get(), checkRect, pCheckBrush);
+                    }
+                }
+
+                // 텍스트
+                std::wstring text = pCheckItem->GetText();
+                if (!text.empty())
+                {
+                    Color textColor = pCheckItem->IsEnabled() ?
+                        m_pTheme->GetTextColor() :
+                        m_pTheme->GetTextColor().WithAlpha(Tokens::Opacity::Disabled);
+
+                    ID2D1SolidColorBrush* pTextBrush = GetCachedBrush(textColor);
+                    if (pTextBrush && m_pTextFormat)
+                    {
+                        D2D1_RECT_F textRect = D2D1::RectF(
+                            bounds.left + 32,
+                            bounds.top,
+                            bounds.right - 8,
+                            bounds.bottom);
+
+                        m_pTextFormat->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+                        m_pTextFormat->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+                        pRenderTarget->DrawText(text.c_str(), static_cast<UINT32>(text.length()),
+                            m_pTextFormat.Get(), textRect, pTextBrush);
+                    }
+                }
+            }
+            else if (auto* pLabel = dynamic_cast<CRadixMenuLabel*>(pItem))
+            {
+                std::wstring text = pLabel->GetText();
+                if (!text.empty())
+                {
+                    Color textColor = m_pTheme->GetTextSecondaryColor();
+                    ID2D1SolidColorBrush* pTextBrush = GetCachedBrush(textColor);
+                    if (pTextBrush && m_pTextFormat)
+                    {
+                        D2D1_RECT_F textRect = D2D1::RectF(
+                            bounds.left + 8,
+                            bounds.top,
+                            bounds.right - 8,
+                            bounds.bottom);
+
+                        m_pTextFormat->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+                        m_pTextFormat->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+                        pRenderTarget->DrawText(text.c_str(), static_cast<UINT32>(text.length()),
+                            m_pTextFormat.Get(), textRect, pTextBrush);
+                    }
+                }
+            }
+            else if (dynamic_cast<CRadixMenuSeparator*>(pItem))
+            {
+                // 구분선
+                Color sepColor = m_pTheme->GetBorderColor();
+                ID2D1SolidColorBrush* pSepBrush = GetCachedBrush(sepColor);
+                if (pSepBrush)
+                {
+                    float y = (bounds.top + bounds.bottom) / 2.0f;
+                    pRenderTarget->DrawLine(
+                        D2D1::Point2F(bounds.left + 8, y),
+                        D2D1::Point2F(bounds.right - 8, y),
+                        pSepBrush, 1.0f);
+                }
+            }
+
             index++;
         }
     }

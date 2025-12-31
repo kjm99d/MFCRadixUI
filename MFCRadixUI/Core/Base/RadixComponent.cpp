@@ -318,6 +318,9 @@ namespace Radix
 
     ID2D1SolidColorBrush* CRadixComponent::GetCachedBrush(const Color& color)
     {
+        if (!m_pRenderTarget)
+            return nullptr;
+
         // 색상을 UINT32로 변환하여 키로 사용
         UINT32 key = (static_cast<UINT32>(color.R * 255) << 24) |
                      (static_cast<UINT32>(color.G * 255) << 16) |
