@@ -200,6 +200,12 @@
     <ClInclude Include="Components\Overlay\RadixToast.h" />
     <ClInclude Include="Components\Overlay\RadixAlertDialog.h" />
     <ClInclude Include="Components\Overlay\RadixHoverCard.h" />
+    <!-- Components/Menu -->
+    <ClInclude Include="Components\Menu\RadixMenuBase.h" />
+    <ClInclude Include="Components\Menu\RadixDropdownMenu.h" />
+    <ClInclude Include="Components\Menu\RadixContextMenu.h" />
+    <ClInclude Include="Components\Menu\RadixMenubar.h" />
+    <ClInclude Include="Components\Menu\RadixNavigationMenu.h" />
   </ItemGroup>
   <!-- Source Files -->
   <ItemGroup>
@@ -237,6 +243,12 @@
     <ClCompile Include="Components\Overlay\RadixToast.cpp" />
     <ClCompile Include="Components\Overlay\RadixAlertDialog.cpp" />
     <ClCompile Include="Components\Overlay\RadixHoverCard.cpp" />
+    <!-- Components/Menu -->
+    <ClCompile Include="Components\Menu\RadixMenuBase.cpp" />
+    <ClCompile Include="Components\Menu\RadixDropdownMenu.cpp" />
+    <ClCompile Include="Components\Menu\RadixContextMenu.cpp" />
+    <ClCompile Include="Components\Menu\RadixMenubar.cpp" />
+    <ClCompile Include="Components\Menu\RadixNavigationMenu.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="MFCRadixUI.rc" />
