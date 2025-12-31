@@ -2,11 +2,6 @@
 .vs/
 *.user
 *.suo
-*.sdf
-*.opensdf
-*.VC.db
-*.VC.opendb
-ipch/
 
 # Build outputs
 Debug/
@@ -14,28 +9,24 @@ Release/
 x64/
 x86/
 *.obj
-*.lib
-*.dll
-*.exe
-*.pdb
-*.ilk
-*.log
-*.tlog
-*.lastbuildstate
-*.idb
-*.exp
-
-# Precompiled headers
 *.pch
-*.ipch
+*.pdb
+*.idb
+*.ilk
+*.exe
+*.dll
+*.lib
+*.log
 
-# Generated files
+# Build logs
+*.tlog/
+
+# Intermediate
+ipch/
 *.aps
-
-# Backup files
-*.bak
-*~
-
-# OS generated files
-Thumbs.db
-.DS_Store
+*.ncb
+*.opensdf
+*.sdf
+*.cachefile
+*.VC.db
+*.VC.VC.opendb
