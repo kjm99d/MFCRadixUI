@@ -178,6 +178,11 @@
     <ClInclude Include="Core\Theme\RadixTokens.h" />
     <ClInclude Include="Core\Theme\RadixTheme.h" />
     <ClInclude Include="Core\Base\RadixControl.h" />
+    <!-- Components/Basic -->
+    <ClInclude Include="Components\Basic\RadixLabel.h" />
+    <ClInclude Include="Components\Basic\RadixSeparator.h" />
+    <ClInclude Include="Components\Basic\RadixToggle.h" />
+    <ClInclude Include="Components\Basic\RadixCheckbox.h" />
   </ItemGroup>
   <!-- Source Files -->
   <ItemGroup>
@@ -193,6 +198,11 @@
     <ClCompile Include="Core\Base\RadixComponent.cpp" />
     <ClCompile Include="Core\Theme\RadixTheme.cpp" />
     <ClCompile Include="Core\Base\RadixControl.cpp" />
+    <!-- Components/Basic -->
+    <ClCompile Include="Components\Basic\RadixLabel.cpp" />
+    <ClCompile Include="Components\Basic\RadixSeparator.cpp" />
+    <ClCompile Include="Components\Basic\RadixToggle.cpp" />
+    <ClCompile Include="Components\Basic\RadixCheckbox.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="MFCRadixUI.rc" />
