@@ -193,6 +193,13 @@
     <ClInclude Include="Components\Container\RadixTabs.h" />
     <ClInclude Include="Components\Container\RadixAccordion.h" />
     <ClInclude Include="Components\Container\RadixToggleGroup.h" />
+    <!-- Components/Overlay -->
+    <ClInclude Include="Components\Overlay\RadixTooltip.h" />
+    <ClInclude Include="Components\Overlay\RadixDialog.h" />
+    <ClInclude Include="Components\Overlay\RadixPopover.h" />
+    <ClInclude Include="Components\Overlay\RadixToast.h" />
+    <ClInclude Include="Components\Overlay\RadixAlertDialog.h" />
+    <ClInclude Include="Components\Overlay\RadixHoverCard.h" />
   </ItemGroup>
   <!-- Source Files -->
   <ItemGroup>
@@ -223,6 +230,13 @@
     <ClCompile Include="Components\Container\RadixTabs.cpp" />
     <ClCompile Include="Components\Container\RadixAccordion.cpp" />
     <ClCompile Include="Components\Container\RadixToggleGroup.cpp" />
+    <!-- Components/Overlay -->
+    <ClCompile Include="Components\Overlay\RadixTooltip.cpp" />
+    <ClCompile Include="Components\Overlay\RadixDialog.cpp" />
+    <ClCompile Include="Components\Overlay\RadixPopover.cpp" />
+    <ClCompile Include="Components\Overlay\RadixToast.cpp" />
+    <ClCompile Include="Components\Overlay\RadixAlertDialog.cpp" />
+    <ClCompile Include="Components\Overlay\RadixHoverCard.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="MFCRadixUI.rc" />

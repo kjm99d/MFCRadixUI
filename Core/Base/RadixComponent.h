@@ -149,6 +149,8 @@ namespace Radix
         afx_msg void OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags);
         afx_msg void OnKeyUp(UINT nChar, UINT nRepCnt, UINT nFlags);
         afx_msg LRESULT OnMouseLeaveMessage(WPARAM wParam, LPARAM lParam);
+        afx_msg void OnTimer(UINT_PTR nIDEvent);
+        afx_msg void OnDestroy();
 
         DECLARE_MESSAGE_MAP()
 

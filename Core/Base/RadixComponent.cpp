@@ -17,6 +17,8 @@ namespace Radix
         ON_WM_ERASEBKGND()
         ON_WM_KEYDOWN()
         ON_WM_KEYUP()
+        ON_WM_TIMER()
+        ON_WM_DESTROY()
         ON_MESSAGE(WM_MOUSELEAVE, &CRadixComponent::OnMouseLeaveMessage)
     END_MESSAGE_MAP()
 
@@ -457,6 +459,19 @@ namespace Radix
     void CRadixComponent::OnKeyUp(UINT nChar, UINT nRepCnt, UINT nFlags)
     {
         CWnd::OnKeyUp(nChar, nRepCnt, nFlags);
+    }
+
+    void CRadixComponent::OnTimer(UINT_PTR nIDEvent)
+    {
+        // 서브클래스에서 오버라이드
+        CWnd::OnTimer(nIDEvent);
+    }
+
+    void CRadixComponent::OnDestroy()
+    {
+        // 리소스 정리
+        DiscardDeviceResources();
+        CWnd::OnDestroy();
     }
 
 } // namespace Radix
