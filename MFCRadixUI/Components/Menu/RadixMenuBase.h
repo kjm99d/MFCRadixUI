@@ -51,8 +51,15 @@ namespace Radix
         bool IsDisabled() const { return !m_bEnabled; }
         void SetDisabled(bool disabled) { SetEnabled(!disabled); }
 
+        // 아이템 경계 (윈도우가 없으므로 별도 저장)
+        D2D1_RECT_F GetBounds() const override { return m_itemBounds; }
+        void SetItemBounds(const D2D1_RECT_F& bounds) { m_itemBounds = bounds; }
+
     protected:
+        void ArrangeOverride(D2D1_RECT_F finalRect) override { m_itemBounds = finalRect; }
+
         MenuItemType m_itemType;
+        D2D1_RECT_F m_itemBounds;
 
         DECLARE_MESSAGE_MAP()
     };

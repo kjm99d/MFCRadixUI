@@ -11,6 +11,7 @@ namespace Radix
 
     CRadixMenuItemBase::CRadixMenuItemBase()
         : m_itemType(MenuItemType::Item)
+        , m_itemBounds(D2D1::RectF(0, 0, 0, 0))
     {
         m_bFocusable = true;
     }
