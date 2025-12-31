@@ -1032,6 +1032,17 @@ namespace Radix
 
     void CRadixMenuContent::OnRender(ID2D1RenderTarget* pRenderTarget)
     {
+        // 텍스트 포맷이 없으면 생성
+        if (!m_pTextFormat)
+        {
+            CD2DFactory::GetInstance().CreateTextFormat(
+                m_pTheme ? m_pTheme->GetFontFamily() : L"Segoe UI",
+                m_pTheme ? m_pTheme->GetFontSize(Size::Medium) : 14.0f,
+                Tokens::FontWeight::Regular,
+                DWRITE_FONT_STYLE_NORMAL,
+                m_pTextFormat.GetAddressOf());
+        }
+
         // 아이템들 렌더링 - MenuContent의 브러시 캐시 사용
         int index = 0;
         for (auto* pItem : m_items)
