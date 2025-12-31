@@ -206,6 +206,18 @@
     <ClInclude Include="Components\Menu\RadixContextMenu.h" />
     <ClInclude Include="Components\Menu\RadixMenubar.h" />
     <ClInclude Include="Components\Menu\RadixNavigationMenu.h" />
+    <!-- Components/Misc -->
+    <ClInclude Include="Components\Misc\RadixAvatar.h" />
+    <ClInclude Include="Components\Misc\RadixAspectRatio.h" />
+    <ClInclude Include="Components\Misc\RadixScrollArea.h" />
+    <ClInclude Include="Components\Misc\RadixSelect.h" />
+    <ClInclude Include="Components\Misc\RadixToolbar.h" />
+    <!-- Components/Utility -->
+    <ClInclude Include="Components\Utility\RadixPortal.h" />
+    <ClInclude Include="Components\Utility\RadixSlot.h" />
+    <ClInclude Include="Components\Utility\RadixVisuallyHidden.h" />
+    <ClInclude Include="Components\Utility\RadixAccessibleIcon.h" />
+    <ClInclude Include="Components\Utility\RadixDirectionProvider.h" />
   </ItemGroup>
   <!-- Source Files -->
   <ItemGroup>
@@ -249,6 +261,18 @@
     <ClCompile Include="Components\Menu\RadixContextMenu.cpp" />
     <ClCompile Include="Components\Menu\RadixMenubar.cpp" />
     <ClCompile Include="Components\Menu\RadixNavigationMenu.cpp" />
+    <!-- Components/Misc -->
+    <ClCompile Include="Components\Misc\RadixAvatar.cpp" />
+    <ClCompile Include="Components\Misc\RadixAspectRatio.cpp" />
+    <ClCompile Include="Components\Misc\RadixScrollArea.cpp" />
+    <ClCompile Include="Components\Misc\RadixSelect.cpp" />
+    <ClCompile Include="Components\Misc\RadixToolbar.cpp" />
+    <!-- Components/Utility -->
+    <ClCompile Include="Components\Utility\RadixPortal.cpp" />
+    <ClCompile Include="Components\Utility\RadixSlot.cpp" />
+    <ClCompile Include="Components\Utility\RadixVisuallyHidden.cpp" />
+    <ClCompile Include="Components\Utility\RadixAccessibleIcon.cpp" />
+    <ClCompile Include="Components\Utility\RadixDirectionProvider.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="MFCRadixUI.rc" />
