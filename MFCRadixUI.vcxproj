@@ -188,6 +188,11 @@
     <ClInclude Include="Components\Form\RadixSlider.h" />
     <ClInclude Include="Components\Form\RadixProgress.h" />
     <ClInclude Include="Components\Form\RadixRadioGroup.h" />
+    <!-- Components/Container -->
+    <ClInclude Include="Components\Container\RadixCollapsible.h" />
+    <ClInclude Include="Components\Container\RadixTabs.h" />
+    <ClInclude Include="Components\Container\RadixAccordion.h" />
+    <ClInclude Include="Components\Container\RadixToggleGroup.h" />
   </ItemGroup>
   <!-- Source Files -->
   <ItemGroup>
@@ -213,6 +218,11 @@
     <ClCompile Include="Components\Form\RadixSlider.cpp" />
     <ClCompile Include="Components\Form\RadixProgress.cpp" />
     <ClCompile Include="Components\Form\RadixRadioGroup.cpp" />
+    <!-- Components/Container -->
+    <ClCompile Include="Components\Container\RadixCollapsible.cpp" />
+    <ClCompile Include="Components\Container\RadixTabs.cpp" />
+    <ClCompile Include="Components\Container\RadixAccordion.cpp" />
+    <ClCompile Include="Components\Container\RadixToggleGroup.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="MFCRadixUI.rc" />
