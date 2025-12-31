@@ -39,6 +39,9 @@ namespace Radix
 #include "Components/Form/RadixSlider.h"
 #include "Components/Form/RadixProgress.h"
 #include "Components/Form/RadixRadioGroup.h"
+#include "Components/Form/RadixForm.h"
+#include "Components/Form/RadixOTPField.h"
+#include "Components/Form/RadixPasswordField.h"
 
 //=============================================================================
 // Container Components

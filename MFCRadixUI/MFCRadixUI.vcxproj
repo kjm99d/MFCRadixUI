@@ -196,6 +196,9 @@
     <ClInclude Include="Components\Form\RadixSlider.h" />
     <ClInclude Include="Components\Form\RadixProgress.h" />
     <ClInclude Include="Components\Form\RadixRadioGroup.h" />
+    <ClInclude Include="Components\Form\RadixForm.h" />
+    <ClInclude Include="Components\Form\RadixOTPField.h" />
+    <ClInclude Include="Components\Form\RadixPasswordField.h" />
     <!-- Components/Container -->
     <ClInclude Include="Components\Container\RadixCollapsible.h" />
     <ClInclude Include="Components\Container\RadixTabs.h" />
@@ -251,6 +254,9 @@
     <ClCompile Include="Components\Form\RadixSlider.cpp" />
     <ClCompile Include="Components\Form\RadixProgress.cpp" />
     <ClCompile Include="Components\Form\RadixRadioGroup.cpp" />
+    <ClCompile Include="Components\Form\RadixForm.cpp" />
+    <ClCompile Include="Components\Form\RadixOTPField.cpp" />
+    <ClCompile Include="Components\Form\RadixPasswordField.cpp" />
     <!-- Components/Container -->
     <ClCompile Include="Components\Container\RadixCollapsible.cpp" />
     <ClCompile Include="Components\Container\RadixTabs.cpp" />
